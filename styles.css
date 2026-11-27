@@ -1,0 +1,249 @@
+/* Русич. Токены: Onest 300/400; #0E0E0E / #F6F2EA / #FF3B2F; easing (.22,1,.36,1); радиус 999px или 0; шаг 8/16/24/40/64/104 */
+@font-face{font-family:Onest;src:url(assets/fonts/onest-latin-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Onest;src:url(assets/fonts/onest-cyrillic-300.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:Onest;src:url(assets/fonts/onest-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Onest;src:url(assets/fonts/onest-cyrillic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-04FF}
+
+:root{
+  --ink:#0E0E0E; --paper:#F6F2EA; --red:#FF3B2F;
+  --surface:#171717;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --side:clamp(16px,3.4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+html,body{overflow-x:clip}
+body{background:var(--ink);color:var(--paper);font-family:Onest,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+ol,ul{list-style:none}
+h1,h2{font-weight:300;text-wrap:balance;hyphens:none}
+h1{font-size:clamp(2.6rem,7.4vw,7.6rem);line-height:.9;letter-spacing:-.04em}
+h2{font-size:clamp(2.2rem,5.2vw,5rem);line-height:.94;letter-spacing:-.035em}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+p{font-size:clamp(15px,1.1vw,18px);line-height:1.6;max-width:52ch;text-wrap:pretty}
+blockquote{text-wrap:pretty}
+section{position:relative;min-height:100svh;scroll-snap-align:start}
+
+/* Кнопки: заливка 500 мс, текст 320 мс */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;text-decoration:none;font:inherit;font-size:16px;cursor:pointer;border:0;transition:transform 620ms var(--ease)}
+.btn__fill{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease)}
+.btn__label{position:relative;z-index:2;transition:color 320ms var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .btn__fill{transform:scaleX(1)}
+.btn--solid{background:var(--red);color:#fff}
+.btn--solid .btn__fill{background:var(--paper)}
+.btn--solid:hover .btn__label{color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgba(246,242,234,.55)}
+.btn--ghost .btn__fill{background:var(--paper)}
+.btn--ghost:hover .btn__label{color:var(--ink)}
+.btn:focus-visible,.svc:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Шапка */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:24px var(--side);pointer-events:none}
+.bar>*{pointer-events:auto}
+.logo{font-size:24px;letter-spacing:-.02em;text-decoration:none;background:var(--ink);padding:8px 18px;border-radius:999px}
+.nav{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(14,14,14,.86)}
+.nav a{font-size:15px;text-decoration:none;padding:10px 14px;border-radius:999px;transition:background 320ms var(--ease)}
+.nav a:hover{background:rgba(246,242,234,.12)}
+.nav__tel{color:var(--red)}
+
+/* Первый экран, схема A */
+.hero{display:grid;overflow:hidden}
+.hero>*{grid-area:1/1}
+.hero__media img{object-position:50% 40%}
+.hero__blur{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 22%,transparent 52%);mask-image:linear-gradient(to top,#000 0%,#000 22%,transparent 52%)}
+.hero__content{position:relative;align-self:end;display:flex;justify-content:space-between;align-items:end;gap:var(--s4);padding:0 var(--side) var(--s5);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.hero__sub{margin:var(--s3) 0 var(--s4);opacity:.88;max-width:46ch}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero__note{margin-top:14px;font-size:13px;opacity:.72}
+.hero__quote{max-width:34ch}
+.hero__quote blockquote{font-size:16px;line-height:1.55}
+.hero__quote figcaption{margin-top:10px;font-size:13px;opacity:.6}
+/* мелкий текст на светлых местах кадра: плотная тень у букв вместо затемнения фото (IMG-06) */
+.hero__sub,.hero__note,.hero__quote{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55)}
+.hero__sub{opacity:1}
+.hero__quote figcaption,.hero__note{opacity:.85}
+
+/* Что чиним, схема C 60/40. Сигнатура: выбор услуги меняет фото */
+.services{display:grid;grid-template-columns:58fr 42fr}
+.services__text{display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s6) var(--side) var(--s5)}
+.services__list{margin:var(--s4) 0 var(--s3);display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s4)}
+.svc{width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:grid;grid-template-columns:28px 1fr;align-items:baseline;padding:12px 0;min-height:44px}
+.svc__n{font-size:13px;color:var(--red)}
+.svc__t{font-size:clamp(19px,1.6vw,26px);line-height:1.1;letter-spacing:-.02em;opacity:.55;transition:opacity 320ms var(--ease),transform 520ms var(--ease)}
+.svc__d{grid-column:2;margin-top:6px;font-size:14px;line-height:1.5;opacity:.6;max-width:36ch}
+.svc:hover .svc__t{opacity:.85;transform:translateX(4px)}
+.svc.is-active .svc__t{opacity:1}
+.services__extra,.services__night{font-size:14px;opacity:.7;max-width:60ch}
+.services__night{margin-top:8px;opacity:.55}
+.services__media{position:relative;overflow:hidden}
+.services__media img{position:absolute;inset:0;opacity:0;transition:opacity 700ms var(--ease)}
+.services__media img.is-active{opacity:1}
+
+/* Сломались в дороге */
+.road{display:grid;overflow:hidden;height:100svh}
+.road__media{min-height:0;overflow:hidden}
+.road>*{grid-area:1/1}
+.road__blur{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 34%,transparent 70%);mask-image:linear-gradient(to top,#000 0%,#000 34%,transparent 70%)}
+.road__content{position:relative;align-self:end;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:var(--s5);row-gap:var(--s4);align-items:end;padding:0 var(--side) var(--s5);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.steps li{font-size:15px;line-height:1.55;max-width:30ch}
+.steps__n{display:block;font-size:13px;color:var(--red);margin-bottom:10px}
+.steps b{display:block;font-weight:400;font-size:clamp(20px,1.7vw,28px);letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+.steps a{text-decoration-color:var(--red);text-underline-offset:3px}
+.road__quote{grid-column:1/-1;max-width:62ch}
+.road__quote blockquote{font-size:clamp(17px,1.3vw,21px);line-height:1.5}
+.road__quote figcaption{margin-top:10px;font-size:13px;opacity:.6}
+
+/* Пока ждёте */
+.lounge{display:grid;grid-template-columns:40fr 60fr}
+.lounge__side{display:flex;flex-direction:column;height:100svh}
+.lounge__top{flex:1 1 0;min-height:0;overflow:hidden}
+.lounge__text{display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s4) var(--side) var(--s5)}
+.lounge__text p{margin:var(--s3) 0 var(--s3);opacity:.8;max-width:42ch}
+.lounge__quote blockquote{font-size:16px;line-height:1.55;max-width:40ch}
+.lounge__quote figcaption{margin-top:10px;font-size:13px;opacity:.6}
+.lounge__grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;height:100svh;overflow:hidden}
+.lounge__grid img{min-height:0}
+.lounge__grid img:first-child{grid-row:1/3}
+.lounge__grid img{transition:transform 800ms var(--ease)}
+.lounge__grid img:hover{transform:scale(1.03)}
+
+/* Отзывы */
+.reviews{display:grid;grid-template-columns:34fr 66fr;grid-template-rows:minmax(0,1fr) auto;align-items:end;column-gap:var(--s5);row-gap:var(--s5);padding:0 var(--side) var(--s5);background:var(--surface);height:100svh}
+.reviews__media{grid-column:1/-1;align-self:stretch;margin:0 calc(var(--side) * -1);overflow:hidden;min-height:0}
+.reviews__media img{object-position:50% 30%}
+.reviews__head h2{font-size:clamp(6rem,16vw,15rem);line-height:.8;letter-spacing:-.05em}
+.reviews__head p{margin-top:var(--s3)}
+.reviews__head a{text-decoration-color:var(--red);text-underline-offset:4px}
+.reviews__more{font-size:14px;opacity:.6;margin-top:8px!important}
+.reviews__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s4)}
+.reviews__list blockquote{font-size:clamp(16px,1.15vw,19px);line-height:1.5}
+.reviews__list span{display:block;margin-top:12px;font-size:13px;opacity:.55}
+
+/* Контакты */
+.contacts{display:grid;grid-template-columns:50fr 50fr}
+.contacts__text{display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s6) var(--side) var(--s5)}
+.contacts__list{margin:var(--s4) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)}
+.contacts__list dt{font-size:12px;text-transform:uppercase;letter-spacing:.18em;opacity:.55;margin-bottom:6px}
+.contacts__list dd{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.contacts__list a{text-decoration-color:rgba(246,242,234,.35);text-underline-offset:3px}
+.contacts__cta{display:flex;gap:14px;flex-wrap:wrap}
+.contacts__media{overflow:hidden}
+
+.foot{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);justify-content:space-between;padding:var(--s4) var(--side) var(--s5);font-size:13px;opacity:.6}
+.callbar{display:none}
+
+.cookie{position:fixed;left:var(--side);bottom:var(--s3);z-index:30;max-width:420px;display:flex;gap:var(--s2);align-items:center;background:var(--paper);color:var(--ink);padding:16px 16px 16px 22px;border-radius:28px}
+.cookie[hidden]{display:none}
+.cookie p{font-size:13px;line-height:1.5}
+.cookie .btn--solid .btn__fill{background:var(--ink)}
+.cookie .btn--solid:hover .btn__label{color:var(--paper)}
+
+/* Появление: лестница 300/420/900/1040/1200 в первом экране */
+.rise{opacity:0;transform:translateY(28px);filter:blur(14px)}
+.is-in.rise,.is-in .rise{opacity:1;transform:none;filter:blur(0);transition:opacity 900ms var(--ease) var(--d,0ms),transform 900ms var(--ease) var(--d,0ms),filter 900ms var(--ease) var(--d,0ms)}
+.logo.rise{--d:300ms}.nav.rise{--d:420ms}
+.hero h1{--d:900ms}.hero__sub{--d:1040ms}.hero__cta{--d:1200ms}.hero__note{--d:1250ms}.hero__quote{--d:1300ms}
+@media (prefers-reduced-motion:reduce){
+  .rise,.is-in .rise,.is-in.rise{transition:none!important;--d:0ms;opacity:1;transform:none;filter:none}
+  html{scroll-behavior:auto}
+  .services__media img,.svc__t,.btn,.btn__fill{transition:none}
+}
+
+/* Невысокие ноутбуки: ужимаем список услуг */
+@media (max-height:820px) and (min-width:901px){
+  .services__text{padding-top:80px}
+  .services__list{margin:var(--s3) 0 var(--s2)}
+  .svc{padding:7px 0}
+  .svc__d{font-size:13px;margin-top:4px}
+  .reviews__head h2{font-size:clamp(5rem,12vw,11rem)}
+}
+/* Ниже 700 px высоты блоки идут естественной высотой */
+@media (max-height:700px) and (min-width:901px){
+  section{min-height:auto}
+  .hero{min-height:100svh}
+  .lounge__grid{height:560px}
+  .reviews{height:auto}
+  .reviews__media{height:260px}
+}
+
+/* Планшет и телефон */
+@media (max-width:900px){
+  html{scroll-snap-type:none}
+  .bar{position:sticky;top:0;background:var(--ink);padding:12px var(--side)}
+  .logo{background:none;padding:0}
+  .nav{display:none}
+  section{min-height:auto}
+
+  .hero{display:flex;flex-direction:column;min-height:calc(100svh - 52px)}
+  .hero>*{grid-area:auto}
+  .hero__media{flex:1;min-height:200px}
+  .hero__media img{object-position:30% 50%}
+  .hero__blur{display:none}
+  .hero__content{flex-direction:column;align-items:flex-start;padding:var(--s3) var(--side) 88px;text-shadow:none;gap:var(--s3)}
+  .hero__sub{margin:var(--s2) 0 var(--s3)}
+  .hero__quote{display:none}
+
+  /* Телефон: каждый блок в экран, фото забирает остаток */
+  .services,.road,.lounge,.contacts{min-height:calc(100svh - 52px)}
+  .services__media,.road__media,.lounge__grid,.contacts__media{flex:1 1 0;min-height:120px;height:auto}
+  /* у блока только min-height, поэтому height:100% у фото не срабатывает — кладём фото абсолютом */
+  .hero__media,.road__media,.contacts__media{position:relative}
+  .hero__media img,.road__media img,.contacts__media img{position:absolute;inset:0}
+  .road{height:auto}
+  .contacts__cta .btn--ghost{display:none}
+  .services{display:flex;flex-direction:column-reverse}
+  .services__text{padding:var(--s3) var(--side) var(--s4)}
+  .services__list{margin:var(--s3) 0 var(--s2)}
+  .services__extra{display:none}
+  .services__list{grid-template-columns:1fr}
+  .svc{padding:10px 0}
+  .svc__d{display:none}
+  .svc.is-active .svc__d{display:block}
+
+  .road{display:flex;flex-direction:column}
+  .road>*{grid-area:auto}
+  .road__blur{display:none}
+  .road__content{grid-template-columns:1fr;row-gap:var(--s3);padding:var(--s3) var(--side) var(--s4);text-shadow:none}
+  .steps{grid-template-columns:1fr;gap:var(--s2)}
+  .steps li{position:relative;padding-left:28px;max-width:none}
+  .steps__n{position:absolute;left:0;top:6px;margin:0}
+  .steps b{margin-bottom:4px}
+  .road__quote{display:none}
+
+  .lounge{display:none}
+  .lounge__text{padding:var(--s3) var(--side) var(--s3)}
+  .lounge__text p{margin:var(--s2) 0 var(--s3)}
+  .lounge__grid{grid-template-columns:1.3fr 1fr}
+
+  .reviews{grid-template-columns:1fr;grid-template-rows:auto;height:auto;gap:var(--s4);padding:0 0 var(--s5)}
+  .reviews__media{margin:0;height:46vw}
+  .reviews__head{padding:0 var(--side)}
+  .reviews__list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--s3);padding:0 var(--side) var(--s1);scrollbar-width:none}
+  .reviews__list li{flex:0 0 78%;scroll-snap-align:start}
+
+  .contacts{display:flex;flex-direction:column-reverse}
+  .contacts__text{padding:var(--s3) var(--side) var(--s4)}
+  .contacts__list{margin:var(--s3) 0;gap:var(--s2) var(--s3)}
+  .contacts__list dd{font-size:15px}
+  .foot{padding-bottom:96px}
+
+  .callbar{display:flex;align-items:center;justify-content:center;position:fixed;left:var(--side);right:var(--side);bottom:12px;z-index:25;min-height:56px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-size:16px;transform:translateY(140%);transition:transform 520ms var(--ease)}
+  .callbar.is-on{transform:none}
+  /* место под липкую кнопку звонка */
+  .services__text,.road__content,.contacts__text{padding-bottom:88px}
+  .cookie{bottom:80px;right:var(--side);max-width:none}
+}
+@media (max-width:520px){
+  .contacts__list{grid-template-columns:1fr}
+  .hero__cta .btn{flex:1 1 auto}
+  .contacts__cta .btn{flex:1 1 auto}
+}
+/* Невысокие телефоны: текст важнее фото, блоки растут сами */
+@media (max-width:900px) and (max-height:700px){
+  .services,.road,.lounge,.contacts{min-height:auto}
+  .services__media,.road__media,.lounge__grid,.contacts__media{flex:none;height:46vw}
+}
