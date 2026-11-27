@@ -46,6 +46,19 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+// Яндекс Метрика. shortcut: только для демо грузится без согласия; на боевом сайте вызывать loadMetrika() после «Принять» (152-ФЗ)
+const loadMetrika = () => {
+  if (window.ym) return;
+  window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = Date.now();
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://mc.yandex.ru/metrika/tag.js?id=114725351';
+  document.head.appendChild(s);
+  window.ym(114725351, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+};
+loadMetrika();
+
 // Cookie: показываем после первого экрана один раз, согласие запоминаем
 const cookie = document.querySelector('.cookie');
 let agreed = false;
