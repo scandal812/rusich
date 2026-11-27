@@ -135,6 +135,7 @@ section{position:relative;min-height:100svh;scroll-snap-align:start}
 
 .foot{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);justify-content:space-between;padding:var(--s4) var(--side) var(--s5);font-size:13px;opacity:.6}
 .callbar{display:none}
+.ym-pixel{position:absolute;left:-9999px}
 
 .cookie{position:fixed;left:var(--side);bottom:var(--s3);z-index:30;max-width:420px;display:flex;gap:var(--s2);align-items:center;background:var(--paper);color:var(--ink);padding:16px 16px 16px 22px;border-radius:28px}
 .cookie[hidden]{display:none}
